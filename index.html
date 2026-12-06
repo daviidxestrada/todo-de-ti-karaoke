@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex">
+  <title>Todo de ti</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="player.css">
+  <script defer src="lyrics.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-disc" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="4.25"/><circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-lyrics" viewBox="0 0 24 24"><path d="M4.5 6h15m-15 4h11m-11 4h15m-15 4h7"/><path d="m16 18 2 2 3-3"/></symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4m4-4H7a3 3 0 0 0-3 3v1m4 10-4-4 4-4m-4 4h13a3 3 0 0 0 3-3v-1"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 32 32"><path d="M13 5 9 9l4 4M9 9h8a9 9 0 1 1-9 10"/><text x="17" y="21.5" font-size="8" font-weight="750" fill="currentColor" stroke="none" text-anchor="middle">10</text></symbol>
+    <symbol id="icon-ahead" viewBox="0 0 32 32"><path d="m19 5 4 4-4 4m4-4h-8a9 9 0 1 0 9 10"/><text x="15" y="21.5" font-size="8" font-weight="750" fill="currentColor" stroke="none" text-anchor="middle">10</text></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.6 4.2a1.5 1.5 0 0 0-2.3 1.3v13a1.5 1.5 0 0 0 2.3 1.3l11-6.5a1.5 1.5 0 0 0 0-2.6z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4h2a1.4 1.4 0 0 1 1.4 1.4v13.2A1.4 1.4 0 0 1 9 20H7a1.4 1.4 0 0 1-1.4-1.4V5.4A1.4 1.4 0 0 1 7 4m8 0h2a1.4 1.4 0 0 1 1.4 1.4v13.2A1.4 1.4 0 0 1 17 20h-2a1.4 1.4 0 0 1-1.4-1.4V5.4A1.4 1.4 0 0 1 15 4"/></symbol>
+    <symbol id="icon-follow" viewBox="0 0 24 24"><path d="M4 5h16M8 3v4m4 3v10m-4-4 4 4 4-4"/></symbol>
+  </svg>
+  <main class="player" id="player">
+    <div class="ambient" aria-hidden="true"></div>
+    <header class="top">
+      <nav class="modes glass" aria-label="Vista del reproductor">
+        <button id="mode-cover" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-disc"/></svg>Portada</button>
+        <button id="mode-lyrics" type="button" aria-pressed="false" aria-controls="lyrics-panel"><svg aria-hidden="true"><use href="#icon-lyrics"/></svg>Letra</button>
+      </nav>
+    </header>
+    <div class="stage">
+      <section class="track" aria-labelledby="track-title">
+        <img class="cover" id="cover" src="media/portada.webp" width="1200" height="1200" alt="Portada de Todo de ti">
+        <div class="track-info">
+          <h1 id="track-title">Todo de ti</h1>
+          <p>Master, Polo &amp; Chempy</p>
+          <p class="version">Versión de «Tiroteo (Remix)»</p>
+        </div>
+      </section>
+      <section class="lyrics" id="lyrics-panel" aria-labelledby="lyrics-title" hidden>
+        <div class="lyrics-head">
+          <h2 id="lyrics-title">Letra sincronizada</h2>
+          <button class="follow glass" id="follow" type="button" aria-pressed="true" aria-label="Seguir la letra automáticamente"><svg aria-hidden="true"><use href="#icon-follow"/></svg><span>Seguir</span></button>
+        </div>
+        <div class="lyric-scroll" id="lyric-scroll">
+          <ol class="lyric-lines" id="lyric-lines"></ol>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p class="error" id="error" role="status" hidden></p>
+      <section class="transport glass" aria-label="Controles de reproducción">
+        <div class="timeline">
+          <input id="seek" type="range" min="0" max="323.57" value="0" step="0.05" aria-label="Posición de reproducción">
+          <div class="times" aria-hidden="true"><span id="elapsed">0:00</span><span id="remaining">−5:23</span></div>
+        </div>
+        <div class="actions">
+          <button class="icon-button skip" id="back" type="button" aria-label="Retroceder 10 segundos"><svg><use href="#icon-back"/></svg></button>
+          <button class="icon-button play glass" id="play" type="button" aria-label="Reproducir"><svg><use id="play-icon" href="#icon-play"/></svg></button>
+          <button class="icon-button skip" id="ahead" type="button" aria-label="Avanzar 10 segundos"><svg><use href="#icon-ahead"/></svg></button>
+          <button class="icon-button repeat" id="repeat" type="button" aria-label="Repetir canción" aria-pressed="false"><svg><use href="#icon-repeat"/></svg></button>
+        </div>
+      </section>
+    </footer>
+    <audio id="audio" preload="metadata" src="media/todo-de-ti.m4a"></audio>
+  </main>
+</body>
+</html>
