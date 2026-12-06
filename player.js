@@ -200,7 +200,7 @@ audio.addEventListener('error', () => {
 if ('mediaSession' in navigator && 'MediaMetadata' in window) {
   navigator.mediaSession.metadata = new MediaMetadata({
     title: 'Todo de ti',
-    artist: 'Master, Polo & Chempy',
+    artist: 'Master, Polo y Chemp',
     artwork: [{ src: cover.src, sizes: '1200x1200', type: 'image/webp' }],
   });
 }
